@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<style>
+#container {
+  width: 400px;
+  height: 400px;
+  position: relative;
+  background: yellow;
+}
+
+#animate {
+  width: 50px;
+  height: 50px;
+  position: absolute;
+  background-color: red;
+}
+</style>
+<body>
+
+<p>
+  <button onclick="myMove()">Start</button>
+  <button onclick="pauseMove()">Pause</button>
+  <button onclick="resetMove()">Reset</button>
+</p>
+
+<p>
+  <label for="speed">Speed:</label>
+  <input type="range" id="speed" min="1" max="10" value="3">
+</p>
+
+<div id="container">
+  <div id="animate"></div>
+</div>
+
+<script>
+let id = null;
+let x = 0;
+let y = 0;
+let direction = 0;
+let wait = 0;
+
+const elem = document.getElementById("animate");
+
+function myMove() {
+  if (id === null) {
+    id = requestAnimationFrame(frame);
+  }
+}
+
+function frame() {
+  let speed = Number(document.getElementById("speed").value);
+
+  if (wait > 0) {
+    wait--;
+  }
+
+  // Move diagonally to the bottom right
+  else if (direction === 0) {
+    x += speed;
+    y += speed;
+
+    if (x >= 350) {
+      x = 350;
+      y = 350;
+      direction = 1;
+      wait = 30;
+    }
+  }
+
+  // Move straight up to the top right
+  else if (direction === 1) {
+    y -= speed;
+
+    if (y <= 0) {
+      y = 0;
+      direction = 2;
+      wait = 30;
+    }
+  }
+
+  // Move diagonally to the bottom left
+  else if (direction === 2) {
+    x -= speed;
+    y += speed;
+
+    if (x <= 0) {
+      x = 0;
+      y = 350;
+      direction = 3;
+      wait = 30;
+    }
+  }
+
+  // Move straight up to the top left
+  else if (direction === 3) {
+    y -= speed;
+
+    if (y <= 0) {
+      y = 0;
+      direction = 0;
+      wait = 30;
+    }
+  }
+
+  elem.style.left = x + "px";
+  elem.style.top = y + "px";
+
+  id = requestAnimationFrame(frame);
+}
+
+function pauseMove() {
+  cancelAnimationFrame(id);
+  id = null;
+}
+
+function resetMove() {
+  pauseMove();
+
+  x = 0;
+  y = 0;
+  direction = 0;
+  wait = 0;
+
+  elem.style.left = "0px";
+  elem.style.top = "0px";
+}
+</script>
+
+</body>
+</html>

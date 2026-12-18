@@ -1,0 +1,141 @@
+{
+  "programs": [
+    {
+      "id": "toddlers",
+      "name": "Little Explorers",
+      "age": "18 months to under 3 years",
+      "description": "Our toddler program encourages early development through sensory play, music, movement, and hands-on activities. Children build confidence while learning to communicate, share, and explore their surroundings.",
+      "schedule": [
+        {
+          "time": "8:00 AM",
+          "activity": "Arrival and free play"
+        },
+        {
+          "time": "8:30 AM",
+          "activity": "Breakfast"
+        },
+        {
+          "time": "9:00 AM",
+          "activity": "Circle time, songs, and movement"
+        },
+        {
+          "time": "10:00 AM",
+          "activity": "Outdoor play"
+        },
+        {
+          "time": "11:30 AM",
+          "activity": "Lunch"
+        },
+        {
+          "time": "12:30 PM",
+          "activity": "Nap time"
+        },
+        {
+          "time": "3:00 PM",
+          "activity": "Afternoon snack and sensory activities"
+        },
+        {
+          "time": "4:30 PM",
+          "activity": "Free play and pickup"
+        }
+      ]
+    },
+    {
+      "id": "preschool",
+      "name": "Growing Together",
+      "age": "3 to 5 years",
+      "description": "Our preschool program helps children develop independence, creativity, and early learning skills. Through stories, art, group activities, and imaginative play, children prepare for their next stage of education.",
+      "schedule": [
+        {
+          "time": "8:00 AM",
+          "activity": "Arrival and free play"
+        },
+        {
+          "time": "8:30 AM",
+          "activity": "Breakfast"
+        },
+        {
+          "time": "9:00 AM",
+          "activity": "Circle time, letters, and numbers"
+        },
+        {
+          "time": "10:00 AM",
+          "activity": "Outdoor exploration"
+        },
+        {
+          "time": "11:30 AM",
+          "activity": "Lunch"
+        },
+        {
+          "time": "12:30 PM",
+          "activity": "Rest and quiet reading"
+        },
+        {
+          "time": "3:00 PM",
+          "activity": "Afternoon snack, crafts, and group games"
+        },
+        {
+          "time": "4:30 PM",
+          "activity": "Free play and pickup"
+        }
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "image": "images/play.jpg",
+      "alt": "Illustration of colorful building blocks",
+      "caption": "Building and imaginative play help children develop problem-solving skills and creativity."
+    },
+    {
+      "image": "images/art.jpg",
+      "alt": "Illustration of colorful art materials",
+      "caption": "Arts and crafts encourage self-expression while developing fine motor skills."
+    },
+    {
+      "image": "images/nature.jpg",
+      "alt": "Illustration of a tree and grassy hills",
+      "caption": "Outdoor exploration encourages physical activity, curiosity, and an appreciation for nature."
+    }
+  ],
+  "news": [
+    {
+      "title": "Preparing for Your Child's First Day",
+      "description": "Starting daycare is an exciting transition. Establishing a consistent morning routine and talking positively about daycare can help your child feel more comfortable."
+    },
+    {
+      "title": "Learning Beyond the Classroom",
+      "description": "Simple activities such as reading together, counting everyday objects, and exploring nature can help support your child's learning at home."
+    },
+    {
+      "title": "Encouraging Independence",
+      "description": "Giving children opportunities to make small choices, put away toys, and participate in daily routines helps build confidence and independence."
+    },
+    {
+      "title": "Making Time for Play",
+      "description": "Unstructured play gives children opportunities to explore their imagination, practice communication, and develop problem-solving skills."
+    }
+  ],
+  "faq": [
+    {
+      "question": "What age groups do you accommodate?",
+      "answer": "Our toddler and preschool programs are designed for children between 18 months and 5 years old."
+    },
+    {
+      "question": "What should my child bring to daycare?",
+      "answer": "Families should discuss their child's individual needs with the daycare, including extra clothing, diapers, comfort items, and any necessary supplies."
+    },
+    {
+      "question": "How can I learn about enrollment availability?",
+      "answer": "Contact the daycare directly to discuss enrollment, availability, and which program best suits your child."
+    },
+    {
+      "question": "How can I plan a visit?",
+      "answer": "Use the visit calendar to select a preferred date. Contact the daycare directly to confirm your appointment."
+    },
+    {
+      "question": "What if my child has allergies or dietary restrictions?",
+      "answer": "Discuss any allergies, dietary restrictions, or individual care requirements with the daycare before enrollment."
+    }
+  ]
+}

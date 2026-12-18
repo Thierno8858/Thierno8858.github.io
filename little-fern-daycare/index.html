@@ -2,92 +2,225 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Little Fern Daycare</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Little Fern Home Daycare</title>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
+
 <body>
   <header>
-    <h1>🌱 Little Fern Daycare</h1>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#schedule">Schedule</a>
-      <a href="#contact">Contact</a>
+    <a class="brand" href="#home">
+      🌿 Little Fern
+      <small>HOME DAYCARE</small>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <a href="#programs">Programs</a>
+      <a href="#schedule">Our day</a>
+      <a href="#gallery">Activities</a>
+      <a href="#updates">Updates</a>
+      <a href="#contact">Plan a visit</a>
     </nav>
   </header>
 
-  <main>
-    <section class="welcome">
-      <h2>Welcome to Little Fern!</h2>
-      <p>A small daycare focused on learning, playing, and growing together.</p>
-      <a href="#contact">Ask about a visit</a>
+  <main id="home">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">LEARN · PLAY · GROW</p>
+        <h1>Small setting.<br>Space to flourish.</h1>
+
+        <p>
+          A welcoming home daycare where children can learn,
+          explore, and grow at their own pace.
+        </p>
+
+        <a class="button" href="#contact">Plan a visit</a>
+        <a class="secondary" href="#programs">Explore programs →</a>
+      </div>
+
+      <img src="images/play.jpg"
+           alt="Illustration of colorful wooden blocks and a plant">
     </section>
 
-    <section id="about">
-      <h2>About Our Daycare</h2>
-      <p>We plan to offer activities for children from 18 months to 5 years old.</p>
-      <h3>Our Programs</h3>
-      <p><strong>Toddlers:</strong> Songs, sensory activities, and playtime.</p>
-      <p><strong>Preschool:</strong> Stories, crafts, and early learning activities.</p>
+    <div class="strip">
+      <span>🌱 Ages 18 months–5 years</span>
+      <span>☀ Monday–Friday</span>
+      <span>♡ Learning through play</span>
+    </div>
+
+    <p id="data-status" role="status">Loading information...</p>
+    <button id="retry" hidden>Try again</button>
+
+    <section id="programs">
+      <p class="eyebrow">ABOUT / PROGRAMS</p>
+      <h2>Growing at their own pace</h2>
+
+      <p>
+        Our programs encourage curiosity, creativity,
+        and independence at every stage of early childhood.
+      </p>
+
+      <div id="program-cards" class="grid"></div>
     </section>
 
     <section id="schedule">
-      <h2>Daily Schedule</h2>
-      <p>Click a button to see a sample schedule.</p>
-      <button id="toddler-btn">Toddlers</button>
-      <button id="preschool-btn">Preschool</button>
-      <ul id="schedule-list"></ul>
+      <p class="eyebrow">A DAY AT LITTLE FERN</p>
+      <h2>Daily schedule</h2>
+      <p>Choose an age group to explore our daily routine.</p>
+
+      <div class="tabs">
+        <button id="toddler-btn" aria-pressed="false">
+          Toddlers
+        </button>
+
+        <button id="preschool-btn" aria-pressed="false">
+          Preschool
+        </button>
+      </div>
+
+      <ul id="schedule-list" aria-live="polite"></ul>
     </section>
 
     <section id="availability">
-      <h2>Ask About Openings</h2>
-      <p>Select an age group to see which program to ask about.</p>
+      <h2>Find a program</h2>
 
       <label for="age-group">Child's age group</label>
+
       <select id="age-group">
         <option value="">Choose an age group</option>
-        <option value="toddlers">18 months to 3 years</option>
+        <option value="toddlers">18 months to under 3 years</option>
         <option value="preschool">3 to 5 years</option>
       </select>
 
       <p id="availability-result" aria-live="polite"></p>
-      <p>Actual openings have not been confirmed. Please contact the daycare to ask about availability.</p>
+
+      <p class="muted">
+        Please contact the daycare directly for current availability.
+      </p>
+    </section>
+
+    <section id="gallery">
+      <p class="eyebrow">PLAY AND DISCOVERY</p>
+      <h2>Learning through everyday activities</h2>
+
+      <p>
+        From creative play to outdoor exploration, children
+        discover new ways to learn and express themselves.
+      </p>
+
+      <figure>
+        <img id="gallery-image" alt="" hidden>
+        <figcaption id="gallery-caption" aria-live="off"></figcaption>
+      </figure>
+
+      <div class="tabs">
+        <button id="prev" disabled>← Previous</button>
+
+        <span id="gallery-count"></span>
+
+        <button id="next" disabled>Next →</button>
+
+        <button id="pause-gallery" disabled>Pause</button>
+      </div>
     </section>
 
     <section id="updates">
-      <h2>News and Updates</h2>
-      <p>Here are a few examples of updates we may share with parents.</p>
-      <ul>
-        <li>Upcoming: Family open house (date to be announced).</li>
-        <li>Activity idea: Nature-themed arts and crafts.</li>
-      </ul>
+      <p class="eyebrow">FOR OUR FAMILIES</p>
+      <h2>News and family resources</h2>
+
+      <div id="news" class="grid"></div>
     </section>
 
-    <section id="contact">
-      <h2>Contact / Request a Tour</h2>
-      <p>Interested in learning more? Fill out the form below. This form does not send information yet.</p>
+    <section id="faq">
+      <h2>Frequently asked questions</h2>
+
+      <div id="questions"></div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div>
+        <p class="eyebrow">LET'S CONNECT</p>
+        <h2>Plan a visit</h2>
+
+        <p>
+          Interested in learning more about Little Fern?
+          Choose a preferred date to visit and explore
+          what our daycare has to offer.
+        </p>
+
+        <p>
+          Your preferred visit date is saved on this device.
+          It is not sent to the daycare and does not confirm
+          an appointment.
+        </p>
+      </div>
 
       <form id="tour-form">
+        <label for="open-calendar">Preferred visit date</label>
+
+        <button type="button" id="open-calendar">
+          Choose a date
+        </button>
+
+        <p id="chosen-date" role="status">No date selected</p>
+
+        <dialog id="calendar" aria-labelledby="calendar-title">
+          <h2 id="calendar-title">Choose a visit date</h2>
+
+          <div class="calendar-nav">
+            <button type="button" id="prev-month"
+                    aria-label="Previous month">
+              ‹
+            </button>
+
+            <strong id="month-label"></strong>
+
+            <button type="button" id="next-month"
+                    aria-label="Next month">
+              ›
+            </button>
+          </div>
+
+          <p id="holiday-status" role="status"></p>
+
+          <button type="button" id="retry-holidays" hidden>
+            Try again
+          </button>
+
+          <div id="calendar-days" class="calendar-grid"></div>
+
+          <p class="muted">
+            Crossed-out dates are unavailable.
+            Red dates are previously saved visits.
+          </p>
+
+          <button type="button" id="close-calendar">
+            Close
+          </button>
+        </dialog>
+
         <label for="name">Your name</label>
-        <input type="text" id="name" required>
+        <input type="text" id="name" autocomplete="name" required>
 
         <label for="email">Email</label>
-        <input type="email" id="email" required>
+        <input type="email" id="email" autocomplete="email" required>
 
         <label for="message">Message (optional)</label>
-        <textarea id="message" rows="3" maxlength="200"></textarea>
+        <textarea id="message" rows="4" maxlength="200"></textarea>
+
         <p id="character-count">0 / 200 characters</p>
 
-        <button type="submit">Submit Request</button>
-      </form>
+        <button type="submit">Save Visit Date</button>
 
-      <p id="confirmation" aria-live="polite"></p>
+        <p id="confirmation" role="status"></p>
+      </form>
     </section>
   </main>
 
   <footer>
-    <p>Little Fern Daycare — INST630 Class Project</p>
+    <p>Little Fern Home Daycare</p>
+    <p>Learn. Play. Grow.</p>
   </footer>
 </body>
 </html>
